@@ -1,0 +1,262 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.app {
+  min-height: 100vh;
+  background: linear-gradient(180deg, #0F172A 0%, #1E2937 100%);
+  color: white;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  overflow: hidden;
+}
+
+.header {
+  width: 100%;
+  max-width: 428px;
+  margin: 0 auto;
+  background: linear-gradient(90deg, #F59E0B, #EA580C);
+  padding: 16px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+}
+
+.user-info {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.avatar img {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  border: 3px solid white;
+}
+
+.username {
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.level {
+  font-size: 13px;
+  opacity: 0.9;
+}
+
+.binance-logo img {
+  height: 34px;
+}
+
+/* Stats, Balance, Energy - oldingi CSS ni saqlab qolaman, lekin professionalroq qilaman */
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  padding: 20px 16px;
+  max-width: 428px;
+  margin: 0 auto;
+}
+
+.stat-card {
+  background: rgba(30, 41, 55, 0.95);
+  border-radius: 18px;
+  padding: 14px 10px;
+  text-align: center;
+  border: 1px solid rgba(251, 191, 36, 0.2);
+}
+
+.stat-title {
+  font-size: 12.5px;
+  color: #FACC15;
+  margin-bottom: 6px;
+}
+
+.stat-value {
+  font-size: 21px;
+  font-weight: 700;
+}
+
+.profit { color: #4ADE80; }
+
+.balance {
+  text-align: center;
+  margin: 10px 0 30px 0;
+  font-size: 58px;
+  font-weight: 800;
+  letter-spacing: -2px;
+  max-width: 428px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Hamster */
+.hamster-wrapper {
+  display: flex;
+  justify-content: center;
+  margin: 20px 0 40px 0;
+  cursor: pointer;
+}
+
+.hamster-frame {
+  width: 280px;
+  height: 280px;
+  background: linear-gradient(135deg, #1E40AF, #312E81);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 40px rgba(37, 99, 235, 0.7),
+              inset 0 0 30px rgba(255,255,255,0.1);
+  position: relative;
+  overflow: hidden;
+}
+
+.hamster-image {
+  width: 220px;
+  height: 220px;
+  object-fit: contain;
+  transition: transform 0.1s;
+}
+
+.hamster-wrapper:active .hamster-image {
+  transform: scale(1.15);
+}
+
+/* Floating coin effect */
+.floating-coin {
+  position: fixed;
+  color: #FACC15;
+  font-weight: bold;
+  font-size: 22px;
+  pointer-events: none;
+  animation: floatUp 0.8s forwards;
+  z-index: 100;
+}
+
+@keyframes floatUp {
+  0% { transform: translateY(0); opacity: 1; }
+  100% { transform: translateY(-120px); opacity: 0; }
+}
+
+/* Energy va Boost */
+.energy-container {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 20px;
+  max-width: 428px;
+  margin: 0 auto 30px;
+}
+
+.progress-bar {
+  flex: 1;
+  height: 14px;
+  background: #334155;
+  border-radius: 9999px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(to right, #FACC15, #F59E0B);
+  transition: width 0.3s;
+}
+
+.boost-button {
+  max-width: 428px;
+  margin: 0 auto 90px;
+  background: linear-gradient(90deg, #FACC15, #F59E0B);
+  color: #0F172A;
+  font-size: 24px;
+  font-weight: 800;
+  padding: 18px;
+  text-align: center;
+  border-radius: 9999px;
+  box-shadow: 0 10px 25px rgba(250, 204, 21, 0.4);
+}
+
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 428px;
+  background: #1E2937;
+  display: flex;
+  justify-content: space-around;
+  padding: 12px 0 8px;
+  border-top: 1px solid #475569;
+}
+
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800;900&display=swap');
+
+        @keyframes float {
+          0% {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+          }
+          100% {
+            opacity: 0;
+            transform: translateY(-60px) scale(0.5);
+          }
+        }
+
+        @keyframes fadeIn {
+          from {
+            opacity: 0;
+            transform: translateY(-20px);
+          }
+          to {
+            opacity: 1;
+            transform: translateY(0);
+          }
+        }
+
+        @keyframes slideInLeft {
+          from {
+            opacity: 0;
+            transform: translateX(-30px);
+          }
+          to {
+            opacity: 1;
+            transform: translateX(0);
+          }
+        }
+
+        @keyframes spin {
+          from {
+            transform: rotateY(0deg);
+          }
+          to {
+            transform: rotateY(360deg);
+          }
+        }
+
+        ::-webkit-scrollbar {
+          width: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+          background: rgba(255,255,255,0.1);
+          border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+          background: rgba(255,255,255,0.3);
+          border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+          background: rgba(255,255,255,0.5);
+        }
+
+        * {
+          box-sizing: border-box;
+        }
+      
